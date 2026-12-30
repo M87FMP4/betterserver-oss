@@ -242,7 +242,6 @@ bool charselect_init(int8_t map, Server *server)
 {
 	Debug("Attepting to enter ST_CHARSELECT...");
 	RAssert(server);
-	RAssert(charselect_choose_exe(server, &server->lobby.exe));
 
 	if (!charselect_choose_exe(server, &server->lobby.exe))
 	{
