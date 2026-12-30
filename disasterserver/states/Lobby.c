@@ -91,7 +91,7 @@ bool lobby_check_countdown(Server* server)
 			count++;
 	}
 
-	if (count == server->peers.noitems && server->peers.noitems > 1)
+	if (count == server->peers.noitems && server->peers.noitems >= (g_config.solo_mode ? 1 : 2))
 	{
 		server->lobby.countdown = TICKSPERSEC;
 		server->lobby.countdown_sec = COUNTDOWN;
