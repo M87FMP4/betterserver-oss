@@ -35,6 +35,7 @@ typedef struct
 	char 	motd[256];
 	bool	random_mode;
 	bool	chatfix;
+	bool	solo_mode;
 } Config;
 
 SERVER_API extern Config g_config;
