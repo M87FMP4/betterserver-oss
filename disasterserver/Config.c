@@ -33,7 +33,8 @@ SERVER_API Config g_config =
 	.anticheat = true,
 	.pride = true,
 	.random_mode = false,
-	.chatfix = true
+	.chatfix = true,
+	.solo_mode = true
 };
 
 cJSON*	g_bans = NULL;
