@@ -49,6 +49,13 @@ bool charselect_choose_exe(Server *server, uint16_t *id)
 		weight += peer->exe_chance;
 	}
 
+	if (g_config.solo_mode && server_ingame(server) == 1)
+		{
+			*id = 0xFFFF;
+			Info("Solo round: survivor, no exe");
+			return true;
+		}
+	
 	if (weight == 0)
 		weight++;
 
@@ -237,7 +244,7 @@ bool charselect_init(int8_t map, Server *server)
 	RAssert(server);
 	RAssert(charselect_choose_exe(server, &server->lobby.exe));
 
-	if (server->lobby.exe == -1)
+	if (!charselect_choose_exe(server, &server->lobby.exe))
 	{
 		Err("Failed to pick exe for some reason!");
 		return lobby_init(server);
